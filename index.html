@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheryl — Data & AI Product Manager</title>
+  <meta name="description" content="Sheryl is a Data & AI Product Manager building thoughtful, data-driven products." />
+
+  <!-- Inter via Google Fonts (preconnect for speed) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ---------- Design tokens ---------- */
+    :root {
+      /* Palette (strict) */
+      --c-bg:        #FCF8F8;  /* page background */
+      --c-surface:   #FBEFEF;  /* cards, subtle blocks */
+      --c-soft:      #F9DFDF;  /* borders, dividers */
+      --c-accent:    #F5AFAF;  /* accents, hover, CTA */
+
+      /* Text — warm dark gray, palette-friendly, AAA-readable */
+      --c-ink:       #2A1F1F;
+      --c-ink-soft:  #6B5757;
+      --c-ink-muted: #8E7878;
+
+      /* Type */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                   Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+
+      /* Spacing rhythm */
+      --space-1: 0.5rem;
+      --space-2: 1rem;
+      --space-3: 1.5rem;
+      --space-4: 2rem;
+      --space-5: 3rem;
+      --space-6: 4rem;
+      --space-7: 6rem;
+      --space-8: 8rem;
+
+      /* Layout */
+      --max-w: 1120px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      /* Motion */
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --t-fast: 160ms;
+      --t-med: 280ms;
+    }
+
+    /* ---------- Base ---------- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--c-ink);
+      background: var(--c-bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-feature-settings: 'cv11', 'ss01', 'ss03';
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Focus styles — accessible, palette-aware */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--c-accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Skip link for screen readers */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--c-ink);
+      color: var(--c-bg);
+      padding: 0.5rem 1rem;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--space-3);
+    }
+
+    /* ---------- Navigation ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(252, 248, 248, 0.8);
+      border-bottom: 1px solid var(--c-soft);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-2) var(--space-3);
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand span {
+      color: var(--c-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--space-3);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--c-ink-soft);
+      transition: color var(--t-fast) var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--c-ink);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        gap: var(--space-2);
+      }
+      .nav-links a {
+        font-size: 0.85rem;
+      }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: var(--space-8) 0 var(--space-7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Soft decorative blob — adds depth without breaking the calm */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -150px;
+      right: -150px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--c-soft) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--c-ink-soft);
+      background: var(--c-surface);
+      padding: 0.4rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: var(--space-3);
+      border: 1px solid var(--c-soft);
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--c-accent);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin: 0 0 var(--space-3);
+      color: var(--c-ink);
+    }
+
+    .hero h1 .accent {
+      color: var(--c-accent);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+      color: var(--c-ink-soft);
+      max-width: 600px;
+      margin: 0 0 var(--space-4);
+      line-height: 1.55;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all var(--t-med) var(--ease);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--c-ink);
+      color: var(--c-bg);
+    }
+
+    .btn-primary:hover {
+      background: var(--c-accent);
+      color: var(--c-ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--c-ink);
+      border-color: var(--c-soft);
+    }
+
+    .btn-secondary:hover {
+      background: var(--c-surface);
+      border-color: var(--c-accent);
+    }
+
+    .btn .arrow {
+      transition: transform var(--t-med) var(--ease);
+    }
+
+    .btn:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    /* ---------- Section base ---------- */
+    section {
+      padding: var(--space-7) 0;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--c-ink-muted);
+      margin-bottom: var(--space-2);
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-4);
+      color: var(--c-ink);
+    }
+
+    /* ---------- About ---------- */
+    .about {
+      border-top: 1px solid var(--c-soft);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+      }
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--c-ink-soft);
+      line-height: 1.7;
+      margin: 0 0 var(--space-3);
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-text strong {
+      color: var(--c-ink);
+      font-weight: 600;
+    }
+
+    /* Stats / quick facts */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    .fact {
+      background: var(--c-surface);
+      padding: var(--space-3);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--c-soft);
+    }
+
+    .fact-num {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--c-ink);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .fact-label {
+      font-size: 0.85rem;
+      color: var(--c-ink-soft);
+    }
+
+    /* ---------- Work / Projects ---------- */
+    .work {
+      border-top: 1px solid var(--c-soft);
+    }
+
+    /* Filter pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: var(--space-4);
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--c-ink-muted);
+      margin-right: 0.5rem;
+      font-weight: 500;
+    }
+
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--c-ink-soft);
+      background: var(--c-surface);
+      border: 1px solid var(--c-soft);
+      padding: 0.45rem 0.95rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all var(--t-fast) var(--ease);
+      white-space: nowrap;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--c-accent);
+      color: var(--c-ink);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--c-ink);
+      color: var(--c-bg);
+      border-color: var(--c-ink);
+    }
+
+    .filter-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: var(--space-5) var(--space-3);
+      color: var(--c-ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+
+    /* Filter fade transition */
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .project-card {
+      background: var(--c-surface);
+      border: 1px solid var(--c-soft);
+      border-radius: var(--radius-lg);
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      transition: all var(--t-med) var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--c-accent);
+      box-shadow: 0 12px 32px -12px rgba(245, 175, 175, 0.4);
+    }
+
+    /* Subtle corner accent on hover */
+    .project-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: var(--c-accent);
+      transition: width var(--t-med) var(--ease);
+    }
+
+    .project-card:hover::after {
+      width: 100%;
+    }
+
+    .project-thumb {
+      aspect-ratio: 4 / 3;
+      background: var(--c-bg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--c-accent);
+      font-size: 2rem;
+      font-weight: 300;
+      border: 1px solid var(--c-soft);
+      overflow: hidden;
+    }
+
+    /* Decorative placeholder pattern - swap with <img> when you have real visuals */
+    .project-thumb-pattern {
+      width: 100%;
+      height: 100%;
+      background-image:
+        radial-gradient(circle at 25% 30%, var(--c-soft) 0%, transparent 50%),
+        radial-gradient(circle at 75% 70%, var(--c-accent) 0%, transparent 40%);
+      opacity: 0.6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--c-ink-soft);
+      font-weight: 500;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: var(--space-2);
+    }
+
+    .project-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--c-ink-muted);
+      background: var(--c-bg);
+      padding: 0.25rem 0.6rem;
+      border-radius: 100px;
+      border: 1px solid var(--c-soft);
+      font-weight: 500;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+      color: var(--c-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--c-ink-soft);
+      line-height: 1.55;
+      margin: 0 0 var(--space-2);
+      flex-grow: 1;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      color: var(--c-ink);
+      font-weight: 500;
+      margin-top: auto;
+      transition: color var(--t-fast) var(--ease);
+    }
+
+    .project-link:hover {
+      color: var(--c-accent);
+    }
+
+    .project-link .arrow {
+      transition: transform var(--t-med) var(--ease);
+    }
+
+    .project-card:hover .project-link .arrow {
+      transform: translateX(3px);
+    }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      border-top: 1px solid var(--c-soft);
+      text-align: center;
+    }
+
+    .contact-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .contact h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-2);
+      line-height: 1.1;
+    }
+
+    .contact h2 .accent {
+      color: var(--c-accent);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .contact-sub {
+      font-size: 1.1rem;
+      color: var(--c-ink-soft);
+      margin: 0 0 var(--space-4);
+      line-height: 1.55;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--c-ink);
+      padding: 0.5rem 0;
+      border-bottom: 2px solid var(--c-soft);
+      transition: all var(--t-med) var(--ease);
+      margin-bottom: var(--space-4);
+    }
+
+    .contact-email:hover {
+      color: var(--c-accent);
+      border-bottom-color: var(--c-accent);
+    }
+
+    .socials {
+      display: flex;
+      gap: var(--space-3);
+      justify-content: center;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .socials a {
+      font-size: 0.9rem;
+      color: var(--c-ink-soft);
+      transition: color var(--t-fast) var(--ease);
+    }
+
+    .socials a:hover {
+      color: var(--c-accent);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: var(--space-4) 0;
+      border-top: 1px solid var(--c-soft);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--c-ink-muted);
+    }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ---------- Page-load reveal ---------- */
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      animation: rise 700ms var(--ease) both;
+    }
+
+    .reveal-1 { animation-delay: 50ms; }
+    .reveal-2 { animation-delay: 150ms; }
+    .reveal-3 { animation-delay: 250ms; }
+    .reveal-4 { animation-delay: 350ms; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">Sheryl<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="reveal reveal-2">
+            Hi, I'm Sheryl —<br />
+            a <span class="accent">Data &amp; AI</span> Product Manager.
+          </h1>
+          <p class="hero-sub reveal reveal-3">
+            I build thoughtful products at the intersection of data, AI, and real human needs. Currently shipping things that turn messy data into clear decisions.
+          </p>
+          <div class="hero-cta-row reveal reveal-4">
+            <a href="#work" class="btn btn-primary">
+              See my work
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-label">About</div>
+        <h2 class="section-title">A short story.</h2>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I'm a <strong>Data &amp; AI Product Manager</strong> with a focus on turning ambiguous problems into shipped products.
+            </p>
+            <p>
+              My work sits at the seam between technical depth and business context — I spend time with engineers and ML researchers as much as I do with users and stakeholders.
+            </p>
+            <p>
+              I care about products that are <strong>useful, trustworthy, and honest</strong> about what they can and can't do.
+            </p>
+          </div>
+
+          <div>
+            <div class="about-text">
+              <p>
+                Outside of work, you can find me [hobby placeholder — reading, hiking, cooking, etc.]. I'm based in [Location] and open to remote, hybrid, or relocation roles.
+              </p>
+            </div>
+            <div class="facts">
+              <div class="fact">
+                <div class="fact-num">5+</div>
+                <div class="fact-label">Years in product</div>
+              </div>
+              <div class="fact">
+                <div class="fact-num">12</div>
+                <div class="fact-label">Products shipped</div>
+              </div>
+              <div class="fact">
+                <div class="fact-num">3</div>
+                <div class="fact-label">ML systems in prod</div>
+              </div>
+              <div class="fact">
+                <div class="fact-num">∞</div>
+                <div class="fact-label">Coffee consumed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Work ===== -->
+    <section class="work" id="work">
+      <div class="container">
+        <div class="section-label">Selected Work</div>
+        <h2 class="section-title">Things I've built &amp; shipped.</h2>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by tag">
+          <span class="filter-label">Filter</span>
+          <!-- Pills are rendered by JS so they auto-sync with project tags -->
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card" data-tags="ML Platform,B2B">
+            <div class="project-thumb">
+              <div class="project-thumb-pattern">01</div>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">ML Platform</span>
+              <span class="project-tag">B2B</span>
+            </div>
+            <h3 class="project-title">Project Name One</h3>
+            <p class="project-desc">
+              Short description of what this product does, who it's for, and the impact you delivered. Aim for 2 sentences.
+            </p>
+            <a href="#" class="project-link">
+              Read case study <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card" data-tags="Data Strategy,0→1">
+            <div class="project-thumb">
+              <div class="project-thumb-pattern">02</div>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Data Strategy</span>
+              <span class="project-tag">0→1</span>
+            </div>
+            <h3 class="project-title">Project Name Two</h3>
+            <p class="project-desc">
+              Short description of what this product does, who it's for, and the impact you delivered. Aim for 2 sentences.
+            </p>
+            <a href="#" class="project-link">
+              Read case study <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card" data-tags="LLM,Internal Tools">
+            <div class="project-thumb">
+              <div class="project-thumb-pattern">03</div>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">LLM</span>
+              <span class="project-tag">Internal Tools</span>
+            </div>
+            <h3 class="project-title">Project Name Three</h3>
+            <p class="project-desc">
+              Short description of what this product does, who it's for, and the impact you delivered. Aim for 2 sentences.
+            </p>
+            <a href="#" class="project-link">
+              Read case study <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card" data-tags="Analytics,Growth">
+            <div class="project-thumb">
+              <div class="project-thumb-pattern">04</div>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Analytics</span>
+              <span class="project-tag">Growth</span>
+            </div>
+            <h3 class="project-title">Project Name Four</h3>
+            <p class="project-desc">
+              Short description of what this product does, who it's for, and the impact you delivered. Aim for 2 sentences.
+            </p>
+            <a href="#" class="project-link">
+              Read case study <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card" data-tags="Recommendations,Consumer">
+            <div class="project-thumb">
+              <div class="project-thumb-pattern">05</div>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Recommendations</span>
+              <span class="project-tag">Consumer</span>
+            </div>
+            <h3 class="project-title">Project Name Five</h3>
+            <p class="project-desc">
+              Short description of what this product does, who it's for, and the impact you delivered. Aim for 2 sentences.
+            </p>
+            <a href="#" class="project-link">
+              Read case study <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Project 6 -->
+          <article class="project-card" data-tags="Experimentation,Platform">
+            <div class="project-thumb">
+              <div class="project-thumb-pattern">06</div>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Experimentation</span>
+              <span class="project-tag">Platform</span>
+            </div>
+            <h3 class="project-title">Project Name Six</h3>
+            <p class="project-desc">
+              Short description of what this product does, who it's for, and the impact you delivered. Aim for 2 sentences.
+            </p>
+            <a href="#" class="project-link">
+              Read case study <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Empty state shown when no projects match filter -->
+          <div class="filter-empty" id="filter-empty" hidden>
+            No projects match this tag yet.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-inner">
+          <div class="section-label">Contact</div>
+          <h2>Let's <span class="accent">build</span> something together.</h2>
+          <p class="contact-sub">
+            I'm currently open to full-time roles, consulting, and interesting collaborations. The fastest way to reach me is email.
+          </p>
+          <a class="contact-email" href="mailto:hello@sheryl.example">hello@sheryl.example</a>
+          <ul class="socials">
+            <li><a href="#" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="#" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="#" target="_blank" rel="noopener">X / Twitter ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Sheryl. Built with care.
+    </div>
+  </footer>
+
+  <script>
+    // Auto-update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Project filter ----------
+    (function () {
+      const grid = document.getElementById('projects-grid');
+      const filterBar = document.querySelector('.filter-bar');
+      const emptyState = document.getElementById('filter-empty');
+      if (!grid || !filterBar) return;
+
+      const cards = Array.from(grid.querySelectorAll('.project-card'));
+
+      // Collect unique tags from data-tags attributes, preserving first-seen order
+      const allTags = [];
+      cards.forEach((card) => {
+        (card.dataset.tags || '').split(',').forEach((t) => {
+          const tag = t.trim();
+          if (tag && !allTags.includes(tag)) allTags.push(tag);
+        });
+      });
+
+      // Build pills: "All" first, then each unique tag
+      const makePill = (label, value, isActive) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-pill';
+        btn.textContent = label;
+        btn.dataset.filter = value;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        return btn;
+      };
+
+      filterBar.appendChild(makePill('All', '__all__', true));
+      allTags.forEach((tag) => filterBar.appendChild(makePill(tag, tag, false)));
+
+      const pills = Array.from(filterBar.querySelectorAll('.filter-pill'));
+
+      function applyFilter(value) {
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const tags = (card.dataset.tags || '').split(',').map((t) => t.trim());
+          const matches = value === '__all__' || tags.includes(value);
+          card.classList.toggle('is-hidden', !matches);
+          if (matches) visibleCount++;
+        });
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+      }
+
+      filterBar.addEventListener('click', (e) => {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        pills.forEach((p) => p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'));
+        applyFilter(pill.dataset.filter);
+      });
+    })();
+  </script>
+</body>
+</html>
